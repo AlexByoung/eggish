@@ -1,8 +1,9 @@
 services:
   - type: web
-    name: danzi-run
+    name: eggish
     runtime: static
     plan: free
+    branch: main
     buildCommand: echo "Static Phaser game - no build required"
     staticPublishPath: .
     autoDeployTrigger: commit

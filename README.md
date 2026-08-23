@@ -38,17 +38,21 @@ python -m http.server 8765 --bind 127.0.0.1
 
 仓库根目录的 `render.yaml` 定义免费 Static Site：
 
+- Service Name：`eggish`（与 `eggish.onrender.com` 对应）
 - Service Type：Static Site
 - Root Directory：留空（仓库根目录）
+- Branch：`main`
 - Build Command：`echo "Static Phaser game - no build required"`
 - Publish Directory：`.`
 - Auto Deploy：On Commit
 
-将仓库连接到 Render Blueprint 或手动创建 Static Site 后，每次推送到所选分支都会自动部署。项目没有 History API 路由，因此不需要额外 Rewrite。
+将仓库连接到 Render Blueprint 或手动创建 Static Site 后，每次推送到 `main` 都会自动部署。项目没有 History API 路由，因此不需要额外 Rewrite。
+
+如果线上站点看不到已经合并进 `main` 的改动，先在 Render Dashboard 确认三件事：服务是否由本仓库的 Blueprint 管理（手动创建的 Static Site 会完全忽略 `render.yaml`）、Settings 里绑定的分支是否为 `main`、以及 Events 里最后一次成功部署的 commit 是否为 `main` 的 HEAD。
 
 ## 发布新版本
 
 1. 本地通过 HTTP 运行并测试游戏。
 2. 提交需要发布的代码和资源。
-3. 推送到 Render 所连接的 GitHub 默认分支。
+3. 推送到 `main`（`render.yaml` 中 Render 所连接的分支）。
 4. 等待 Render 自动部署完成，并始终使用稳定的 `onrender.com` 服务域名测试存档延续。
